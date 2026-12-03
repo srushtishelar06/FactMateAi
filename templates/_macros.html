@@ -1,0 +1,34 @@
+{% macro icon(name, cls="") %}<svg class="icon {{ cls }}" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{% macro mark() %}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8c1 8 9 6 9 16M25 8c-1 8-9 6-9 16" fill="none" stroke="url(#brand)" stroke-width="2.600" stroke-linecap="round"/><circle cx="7" cy="7.500" r="3.600" fill="#22a6e8"/><circle cx="25" cy="7.500" r="3.600" fill="#ee4d86"/><circle cx="16" cy="24" r="5" fill="#8f6bf5"/></svg>{% endmacro %}
+
+{% set META = {"TRUE": ("true", "check"), "FALSE": ("false", "x"), "PARTIALLY TRUE": ("partial", "half"), "UNVERIFIABLE": ("unverifiable", "question")} %}
+
+{% macro verdict(v, big=False) %}<span class="chip v-{{ META[v][0] }}{{ ' big' if big }}">{{ icon(META[v][1]) }}{{ v }}</span>{% endmacro %}
+
+{% macro status(r) %}{% if r.status == "done" %}{{ verdict(r.verdict) }}{% elif r.status == "failed" %}<span class="chip v-failed">{{ icon("alert") }}DID NOT FINISH</span>{% else %}<span class="chip v-running">{{ icon("graph") }}CHECKING</span>{% endif %}{% endmacro %}
+
+{% macro bar(counts, cls="") %}
+{%- set total = counts.values()|sum -%}
+{% if total %}<span class="bar {{ cls }}" role="img" aria-label="{% for v in META if counts.get(v) %}{{ counts[v] }} {{ v|lower }}{{ ', ' if not loop.last }}{% endfor %}">{% for v in ("TRUE", "PARTIALLY TRUE", "FALSE", "UNVERIFIABLE") if counts.get(v) %}<i class="v-{{ META[v][0] }}" data-grow="{{ counts[v] }}"></i>{% endfor %}</span>{% endif %}
+{% endmacro %}
+
+{% macro report_list(items, counts, empty) %}
+{% if items %}<div class="list">
+{% for r in items %}{% set c = counts.get(r.id, {}) %}
+<div class="item">
+  <span class="glyph">{{ icon({"pdf": "pdf", "question": "ask"}.get(r.kind, "check-answer")) }}</span>
+  <div>
+    <a class="cover" href="{{ url_for('pages.report', vid=r.id) }}">{{ r.title }}</a>
+    <div class="meta"><time datetime="{{ r.created_at|iso }}">{{ r.created_at.strftime("%d %b %Y") }}</time>{% if r.origin and r.kind != "pdf" %}<span>{{ r.origin }}</span>{% endif %}{% if c %}<span>{{ c.values()|sum }} claim{{ "s" if c.values()|sum != 1 }}</span>{% endif %}</div>
+  </div>
+  <div class="tail">{{ bar(c) }}{{ status(r) }}</div>
+</div>{% endfor %}
+</div>{% else %}<p class="empty">{{ empty }}</p>{% endif %}
+{% endmacro %}
+
+{% macro depth(selected) %}
+<fieldset class="segments"><legend class="sr">Depth</legend>
+{% for value, label, n in (("quick", "Quick", 3), ("standard", "Standard", 6), ("deep", "Deep", 10)) %}<label><input type="radio" name="depth" value="{{ value }}" {{ "checked" if selected == value }}>{{ label }} <small>{{ n }} claims</small></label>{% endfor %}
+</fieldset>
+{% endmacro %}

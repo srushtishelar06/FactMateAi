@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bar, report_list, META %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+{% set claims = totals.values()|sum %}
+<div class="head"><h1>Hello, {{ current_user.name.split()[0] }}</h1></div>
+
+<form class="quick neon" id="quick">
+  <label class="sr" for="quick-text">Claim or AI answer to check</label>
+  <textarea class="bare" id="quick-text" name="text" rows="2" maxlength="20000" placeholder="Paste a claim or an AI answer to check it" required></textarea>
+  <div class="row between">
+    <div class="row"><a class="btn quiet" href="{{ url_for('pages.ask') }}">{{ icon("ask") }}Ask a question</a><a class="btn quiet" href="{{ url_for('pages.pdf') }}">{{ icon("upload") }}Upload a PDF</a></div>
+    <button class="btn primary">Check it{{ icon("arrow") }}</button>
+  </div>
+</form>
+
+<div class="dash">
+  <div class="stack">
+    <section class="panel">
+      <div class="hero-figure"><strong>{{ claims }}</strong><span class="soft">claim{{ "s" if claims != 1 }} checked across {{ checks }} verification{{ "s" if checks != 1 }}</span></div>
+      {{ bar(totals, "tall") }}
+      <div class="legend">
+        {% for v, label in (("TRUE", "True"), ("PARTIALLY TRUE", "Partially true"), ("FALSE", "False"), ("UNVERIFIABLE", "Unverifiable")) %}
+        <div><span class="swatch v-{{ META[v][0] }}"></span><strong>{{ totals[v] }}</strong><span>{{ label }}</span></div>{% endfor %}
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Recent reports</h2>{% if recent %}<a href="{{ url_for('pages.reports') }}">All reports</a>{% endif %}</div>
+      {{ report_list(recent, counts, "Your first check will appear here.") }}
+    </section>
+  </div>
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2>Verifications, last 14 days</h2></div>
+      <div id="activity" data-times='{{ activity|tojson }}'></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Evidence gathered</h2></div>
+      <dl class="facts num">
+        <div><dt>Sources read</dt><dd>{{ "{:,}".format(usage.sources) }}</dd></div>
+        <div><dt>Web searches run</dt><dd>{{ "{:,}".format(usage.searches) }}</dd></div>
+        <div><dt>Source conflicts found</dt><dd>{{ "{:,}".format(usage.conflicts) }}</dd></div>
+        <div><dt>Questions asked</dt><dd>{{ "{:,}".format(usage.questions) }}</dd></div>
+      </dl>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Account</h2><a href="{{ url_for('auth.settings') }}">Settings</a></div>
+      <dl class="facts">
+        <div><dt>Email</dt><dd>{{ current_user.email }}</dd></div>
+        <div><dt>Member since</dt><dd><time datetime="{{ current_user.created_at|iso }}" data-style="date">{{ current_user.created_at.strftime("%d %b %Y") }}</time></dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

@@ -1,0 +1,20 @@
+[
+  ["TRUE", "Marie Curie won Nobel Prizes in both physics and chemistry."],
+  ["FALSE", "The Berlin Wall fell in 1991."],
+  ["TRUE", "Alexander Fleming discovered penicillin in 1928."],
+  ["FALSE", "Thomas Edison invented the telephone."],
+  ["PARTIALLY TRUE", "Albert Einstein won the 1921 Nobel Prize in Physics for the theory of relativity."],
+  ["UNVERIFIABLE", "A secret tunnel under Nagpur railway station was dug by a cloth merchant in 1874."],
+
+  ["TRUE", "Octopuses have three hearts."],
+  ["FALSE", "Mount Kilimanjaro is in Kenya."],
+  ["TRUE", "Light travels at about 299,792 kilometres per second in a vacuum."],
+  ["FALSE", "Water boils at 90 degrees Celsius at sea level."],
+  ["PARTIALLY TRUE", "Tomatoes are vegetables."],
+
+  ["TRUE", "The Titanic sank in April 1912."],
+  ["FALSE", "The Indian rupee symbol was adopted in 2001."],
+  ["TRUE", "The Great Barrier Reef lies off the coast of Queensland."],
+  ["FALSE", "Goldfish have a memory of only three seconds."],
+  ["UNVERIFIABLE", "A shop in the village of Kasarde sold exactly 412 umbrellas in July 1987."]
+]

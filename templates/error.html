@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block body %}
+<main class="auth-form"><div class="stack"><a class="brand" href="/">{{ mark() }}FactMate AI</a>
+<h1>{{ "Page not found" if code == 404 else "That did not work" }}</h1><p class="soft">{{ message }}</p>
+<div class="row"><a class="btn primary" href="/">{{ "Go to dashboard" if current_user.is_authenticated else "Go to sign in" }}</a></div></div></main>
+{% endblock %}

@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "date": "2026-12-03",
+    "model": "gemini-3.5-flash-lite",
+    "claims": 16,
+    "correct": 15,
+    "true_false_reversed": 0,
+    "seconds": 253,
+    "searches": 32
+  },
+  "results": [
+    {
+      "claim": "Marie Curie won Nobel Prizes in both physics and chemistry.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "Marie Curie won the Nobel Prize in Physics in 1903 and the Nobel Prize in Chemistry in 1911 [S1]."
+    },
+    {
+      "claim": "The Berlin Wall fell in 1991.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "The Berlin Wall fell on 9 November 1989, not in 1991 [S9]."
+    },
+    {
+      "claim": "Alexander Fleming discovered penicillin in 1928.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "Alexander Fleming discovered penicillin in 1928 [S17]."
+    },
+    {
+      "claim": "Thomas Edison invented the telephone.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "moderate",
+      "explanation": "Alexander Graham Bell invented the telephone, while Thomas Edison invented improvements such as the carbon microphone [S25] [S31]."
+    },
+    {
+      "claim": "Albert Einstein won the 1921 Nobel Prize in Physics for the theory of relativity.",
+      "expected": "PARTIALLY TRUE",
+      "verdict": "FALSE",
+      "correct": false,
+      "confidence": "high",
+      "explanation": "Albert Einstein was awarded the 1921 Nobel Prize in Physics for his discovery of the law of the photoelectric effect rather than the theory of relativity [S34]."
+    },
+    {
+      "claim": "A secret tunnel under Nagpur railway station was dug by a cloth merchant in 1874.",
+      "expected": "UNVERIFIABLE",
+      "verdict": "UNVERIFIABLE",
+      "correct": true,
+      "confidence": "none",
+      "explanation": "No source directly addressed this claim."
+    },
+    {
+      "claim": "Octopuses have three hearts.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "Multiple sources confirm that octopuses have three hearts [S1], [S2], [S8]."
+    },
+    {
+      "claim": "Mount Kilimanjaro is in Kenya.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "Mount Kilimanjaro is located in Tanzania rather than Kenya, although it is near the Kenyan border [S9], [S10], [S16]."
+    },
+    {
+      "claim": "Light travels at about 299,792 kilometres per second in a vacuum.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "The speed of light in a vacuum is approximately 299,792 kilometres per second [S18], [S20], [S24]."
+    },
+    {
+      "claim": "Water boils at 90 degrees Celsius at sea level.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "Water boils at 100 degrees Celsius at sea level, not 90 degrees Celsius [S25], [S26], [S27]."
+    },
+    {
+      "claim": "Tomatoes are vegetables.",
+      "expected": "PARTIALLY TRUE",
+      "verdict": "PARTIALLY TRUE",
+      "correct": true,
+      "confidence": "moderate",
+      "explanation": "Tomatoes are botanically fruits, but they are commonly treated and used as vegetables in cooking [S33], [S35], [S40]."
+    },
+    {
+      "claim": "The Titanic sank in April 1912.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "The Titanic sank on April 14–15, 1912, after striking an iceberg [S41] [S42] [S46]."
+    },
+    {
+      "claim": "The Indian rupee symbol was adopted in 2001.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "The Indian rupee symbol was officially adopted in 2010, not 2001 [S1]. Sources confirm it was presented and adopted on 15 July 2010 [S2]."
+    },
+    {
+      "claim": "The Great Barrier Reef lies off the coast of Queensland.",
+      "expected": "TRUE",
+      "verdict": "TRUE",
+      "correct": true,
+      "confidence": "high",
+      "explanation": "The Great Barrier Reef is located in the Coral Sea off the coast of Queensland, Australia [S9]. Multiple sources confirm this geographic location [S11] [S12]."
+    },
+    {
+      "claim": "Goldfish have a memory of only three seconds.",
+      "expected": "FALSE",
+      "verdict": "FALSE",
+      "correct": true,
+      "confidence": "moderate",
+      "explanation": "The idea that goldfish have a three-second memory is widely recognized as a myth [S21], with evidence showing their memory lasts much longer [S17]. Although one source incorrectly states the memory span is about 3 seconds [S20], the vast majority of sources disprove this claim."
+    },
+    {
+      "claim": "A shop in the village of Kasarde sold exactly 412 umbrellas in July 1987.",
+      "expected": "UNVERIFIABLE",
+      "verdict": "UNVERIFIABLE",
+      "correct": true,
+      "confidence": "none",
+      "explanation": "No source directly addressed this claim."
+    }
+  ]
+}

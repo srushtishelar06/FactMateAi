@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set new = mode == "signup" %}
+{% block title %}{{ "Create account" if new else "Sign in" }}{% endblock %}
+{% macro err(key) %}{% if errors.get(key) %}<small class="bad" id="{{ key }}-error">{{ errors[key] }}</small>{% endif %}{% endmacro %}
+{% macro invalid(key) %}{% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}{% endmacro %}
+{% block body %}
+<main class="auth">
+  <section class="auth-story">
+    <span class="brand">{{ mark() }}FactMate AI</span>
+    <h1>See the <em>evidence</em> behind every claim</h1>
+    {% include "_example.html" %}
+  </section>
+  <section class="auth-form">
+    <form method="post">
+      <span class="brand">{{ mark() }}FactMate AI</span>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>{{ "Create your account" if new else "Sign in" }}</h2>
+      {% if errors.form %}<div class="notice error" role="alert">{{ icon("alert") }}<span>{{ errors.form }}</span></div>{% endif %}
+      {% if new %}<div class="field"><label for="name">Name</label><input id="name" name="name" value="{{ form.name }}" autocomplete="name" required maxlength="80" {{ invalid("name") }}>{{ err("name") }}</div>{% endif %}
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required maxlength="254" {{ invalid("email") }}>{{ err("email") }}</div>
+      <div class="field"><label for="password">Password</label>
+        <div class="password"><input id="password" name="password" type="password" autocomplete="{{ 'new-password' if new else 'current-password' }}" required {{ 'minlength=8' if new }} {{ invalid("password") }}><button type="button" data-reveal="password">Show</button></div>
+        {% if errors.password %}{{ err("password") }}{% elif new %}<small>At least 8 characters.</small>{% endif %}</div>
+      {% if not new %}<label class="switch"><input type="checkbox" name="remember">Keep me signed in</label>{% endif %}
+      <button class="btn primary">{{ "Create account" if new else "Sign in" }}</button>
+      <p class="soft">{% if new %}Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>{% else %}New here? <a href="{{ url_for('auth.signup') }}">Create an account</a>{% endif %}</p>
+    </form>
+  </section>
+</main>
+{% endblock %}

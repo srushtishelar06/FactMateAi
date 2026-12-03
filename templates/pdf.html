@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import report_list, depth %}
+{% block title %}PDF Verification{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Verify a PDF</h1><p>Claims are found in the document, checked, and highlighted on the page.</p></div></div>
+<div class="work">
+  <form class="composer neon" id="pdf">
+    <div class="drop"><input type="file" name="file" accept="application/pdf,.pdf" aria-label="PDF file" required>{{ icon("upload") }}<strong>Drop a PDF here or choose a file</strong><span class="muted">Up to 12 MB and {{ max_pages }} pages</span></div>
+    <div class="composer-foot">{{ depth(current_user.default_depth) }}<button class="btn primary">Verify document{{ icon("arrow") }}</button></div>
+  </form>
+  {% if recent %}<section class="panel"><div class="panel-head"><h2>Recent documents</h2><a href="{{ url_for('pages.reports', kind='pdf') }}">All documents</a></div>{{ report_list(recent, counts, "") }}</section>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/submit.js') }}"></script>{% endblock %}

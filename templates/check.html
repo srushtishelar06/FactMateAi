@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import report_list, depth %}
+{% block title %}Check AI Answer{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Check an AI answer</h1><p>Each factual claim is separated and checked against live sources.</p></div></div>
+<div class="work">
+  <form class="composer neon" id="check">
+    <label class="sr" for="text">AI answer</label>
+    <textarea class="bare" id="text" name="text" maxlength="20000" placeholder="Paste an answer from ChatGPT, Claude, Gemini or any other AI tool" required></textarea>
+    <div class="composer-foot">
+      <div class="row">
+        <select name="origin" aria-label="Which AI wrote this?"><option value="">Written by</option>{% for o in ("ChatGPT", "Claude", "Gemini", "Copilot", "Perplexity", "Other AI") %}<option>{{ o }}</option>{% endfor %}</select>
+        {{ depth(current_user.default_depth) }}
+      </div>
+      <button class="btn primary">Verify answer{{ icon("arrow") }}</button>
+    </div>
+  </form>
+  {% if recent %}<section class="panel"><div class="panel-head"><h2>Recent checks</h2><a href="{{ url_for('pages.reports') }}">All reports</a></div>{{ report_list(recent, counts, "") }}</section>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/submit.js') }}"></script>{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ask FactMate{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/ask.css') }}">{% endblock %}
+{% block main %}
+<div class="ask">
+  <section class="chat">
+    <div class="chat-top">
+      <h1 class="{{ 'small-title' if chat }}" id="chat-title">{{ chat.title if chat else "What do you want to know?" }}</h1>
+      <div class="row">
+        <button class="btn quiet icon-only history-toggle" type="button" aria-label="Conversation history" aria-expanded="false">{{ icon("history") }}</button>
+        <a class="btn quiet icon-only" id="chat-pdf" href="{{ url_for('pages.ask_pdf', cid=chat.id) if chat else '#' }}" aria-label="Download as PDF" {{ "hidden" if not chat }}>{{ icon("download") }}</a>
+        <a class="btn quiet icon-only" id="chat-new" href="{{ url_for('pages.ask') }}" aria-label="New conversation" {{ "hidden" if not chat }}>{{ icon("plus") }}</a>
+      </div>
+    </div>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    {% if not chat %}<div class="starters" id="starters">{% for q in ("Is it true that we only use 10% of our brains?", "What did India's Chandrayaan-3 mission discover?", "Does drinking coffee dehydrate you?") %}<button type="button" class="btn">{{ q }}</button>{% endfor %}</div>{% endif %}
+    <form class="ask-box neon" id="ask">
+      <label class="sr" for="question">Question</label>
+      <textarea class="bare" id="question" rows="1" maxlength="2000" placeholder="{{ 'Ask a follow-up' if chat else 'Ask a factual question' }}" required>{{ prefill }}</textarea>
+      <div class="row between"><label class="switch small"><input type="checkbox" id="auto" {{ "checked" if current_user.auto_verify }}>Verify the answer</label><button class="btn primary icon-only" aria-label="Ask">{{ icon("send") }}</button></div>
+    </form>
+  </section>
+  <aside class="history" id="history"><h2>History</h2>
+    {% if history %}<ul>{% for c in history %}<li><a href="{{ url_for('pages.ask', cid=c.id) }}" {{ 'aria-current=page' if chat and c.id == chat.id }}>{{ c.title }}</a><button type="button" class="btn quiet icon-only" data-delete="{{ url_for('api.delete_conversation', cid=c.id) }}" aria-label="Delete {{ c.title }}">{{ icon("trash") }}</button></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Conversations are saved here.</p>{% endif %}</aside>
+</div>
+<script type="application/json" id="chat-data">{{ {"id": chat.id if chat else none, "messages": chat_messages}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/ask.js') }}"></script>{% endblock %}

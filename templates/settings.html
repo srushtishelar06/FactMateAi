@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import depth %}
+{% block title %}Settings{% endblock %}
+{% macro token(action) %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="{{ action }}">{% endmacro %}
+{% macro err(key) %}{% if errors.get(key) %}<small class="bad" role="alert">{{ errors[key] }}</small>{% endif %}{% endmacro %}
+{% block main %}
+<div class="head"><h1>Settings</h1></div>
+<div class="settings">
+  <section class="panel"><form method="post">{{ token("profile") }}<h2>Profile</h2>
+    <div class="two">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" value="{{ request.form.get('name', current_user.name) }}" autocomplete="name" required>{{ err("name") }}</div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ request.form.get('email', current_user.email) }}" autocomplete="email" required>{{ err("email") }}</div>
+    </div>
+    <div class="field"><label for="confirm">Current password</label><input id="confirm" name="password" type="password" autocomplete="current-password"><small>Only needed when you change your email.</small>{{ err("confirm_email") }}</div>
+    <button class="btn primary">Save profile</button></form></section>
+
+  <section class="panel"><form method="post">{{ token("preferences") }}<h2>Checking</h2>
+    <div class="field"><label>Default depth</label>{{ depth(current_user.default_depth).replace('name="depth"', 'name="default_depth"')|safe }}</div>
+    <label class="switch"><input type="checkbox" name="auto_verify" {{ "checked" if current_user.auto_verify }}>Verify every Ask FactMate answer</label>
+    <button class="btn primary">Save preferences</button></form></section>
+
+  <section class="panel"><form method="post">{{ token("password") }}<h2>Password</h2>
+    <div class="two">
+      <div class="field"><label for="cur">Current password</label><input id="cur" name="current_password" type="password" autocomplete="current-password" required>{{ err("current_password") }}</div>
+      <div class="field"><label for="new">New password</label><input id="new" name="new_password" type="password" autocomplete="new-password" minlength="8" required>{{ err("new_password") }}</div>
+    </div>
+    <button class="btn primary">Change password</button></form></section>
+
+  <section class="panel"><form method="post">{{ token("delete") }}<h2>Delete account</h2>
+    <p class="soft">This permanently removes your account, reports, documents and conversations.</p>
+    <div class="field"><label for="del">Current password</label><input id="del" name="delete_password" type="password" autocomplete="current-password" required>{{ err("delete_password") }}</div>
+    <button class="btn danger">Delete account</button></form></section>
+</div>
+{% endblock %}

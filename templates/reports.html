@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import report_list %}
+{% block title %}Reports{% endblock %}
+{% macro choice(name, label, options) %}<select name="{{ name }}" aria-label="{{ label }}">{% for value, text in options %}<option value="{{ value }}" {{ "selected" if f[name] == value }}>{{ text }}</option>{% endfor %}</select>{% endmacro %}
+{% block main %}
+<div class="head"><h1>Reports</h1><a class="btn" href="{{ url_for('pages.ask') }}">{{ icon("ask") }}Research conversations</a></div>
+<form class="filters" id="filters" role="search">
+  <div class="search">{{ icon("search") }}<input type="search" name="q" value="{{ f.q }}" placeholder="Search titles and claims" aria-label="Search reports"></div>
+  {{ choice("verdict", "Result", [("", "Any result"), ("TRUE", "True"), ("PARTIALLY TRUE", "Partially true"), ("FALSE", "False"), ("UNVERIFIABLE", "Unverifiable"), ("failed", "Did not finish")]) }}
+  {{ choice("kind", "Type", [("", "Any type"), ("answer", "AI answers"), ("question", "Ask FactMate"), ("pdf", "PDFs")]) }}
+  {{ choice("period", "Date", [("", "Any time"), ("1", "Last 24 hours"), ("7", "Last 7 days"), ("30", "Last 30 days")]) }}
+  {{ choice("sort", "Order", [("", "Newest first"), ("oldest", "Oldest first")]) }}
+  <noscript><button class="btn">Apply</button></noscript>
+</form>
+<section class="panel">
+  {{ report_list(page.items, counts, "No reports match these filters." if total else "Your verification reports will be saved here.") }}
+</section>
+{% if page.pages > 1 %}<nav class="pager" aria-label="Pages">
+  {% if page.has_prev %}<a class="btn" href="{{ url_for('pages.reports', page=page.prev_num, **f) }}">Previous</a>{% endif %}
+  <span class="muted num">Page {{ page.page }} of {{ page.pages }}</span>
+  {% if page.has_next %}<a class="btn" href="{{ url_for('pages.reports', page=page.next_num, **f) }}">Next</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endblock %}

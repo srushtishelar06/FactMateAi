@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bar, verdict, META %}
+{% block title %}{{ r.title|truncate(60) }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">{% endblock %}
+{% block main %}
+<div id="report" data-id="{{ r.id }}">
+<header class="report-head">
+  <div><h1>{{ r.title }}</h1>
+    <div class="meta"><time datetime="{{ r.created_at|iso }}">{{ r.created_at.strftime("%d %b %Y") }}</time>
+      {% if r.origin and r.kind != "pdf" %}<span>{{ r.origin }}</span>{% endif %}
+      {% if r.upload %}<span>{{ r.upload.page_count }} page{{ "s" if r.upload.page_count != 1 }}{{ ", scanned" if r.upload.used_ocr }}</span>{% endif %}
+      {% if r.status == "done" %}<span>{{ r.sources|length }} sources</span>{% if r.stats.seconds %}<span>Checked in {{ r.stats.seconds }} seconds</span>{% endif %}{% endif %}</div></div>
+  <div class="row">
+    {% if r.status == "done" %}
+    <button class="btn" id="copy" type="button">{{ icon("copy") }}Copy</button>
+    {% if r.upload and not r.upload.used_ocr %}<a class="btn" href="{{ url_for('pages.annotated_document', vid=r.id) }}">{{ icon("pdf") }}Marked PDF</a>{% endif %}
+    <a class="btn" href="{{ url_for('pages.report_pdf', vid=r.id) }}">{{ icon("download") }}PDF report</a>
+    {% endif %}
+    <button class="btn quiet icon-only" id="delete" type="button" aria-label="Delete report">{{ icon("trash") }}</button>
+  </div>
+</header>
+
+{% if r.status in ("queued", "running") %}
+<section class="live neon" id="live">
+  <ol class="steps">
+    {% if r.kind == "pdf" %}<li data-stage="read">Reading the document<small></small></li>{% endif %}
+    <li data-stage="decompose">Separating the claims<small></small></li>
+    <li data-stage="retrieve">Searching for and against<small></small></li>
+    <li data-stage="classify">Reading the sources<small></small></li>
+    <li data-stage="judge">Weighing the evidence<small></small></li>
+    {% if r.kind != "pdf" %}<li data-stage="correct">Writing corrections<small></small></li>{% endif %}
+  </ol>
+  <div class="found"><h2>Claims found</h2><p class="muted">This usually takes about a minute. You can leave this page and the report will be saved.</p><ol id="found" hidden></ol></div>
+</section>
+
+{% elif r.status == "failed" %}
+<section class="panel stack"><div class="notice error">{{ icon("alert") }}<span>{{ r.error }}</span></div><div class="row"><button class="btn primary" id="retry" type="button">Run it again</button></div></section>
+
+{% else %}
+{% set counts = namespace(v={}) %}{% for c in r.claims %}{% set _ = counts.v.update({c.verdict: counts.v.get(c.verdict, 0) + 1}) %}{% endfor %}
+<section class="result panel">
+  {{ verdict(r.verdict, True) }}
+  <p>{{ r.summary|replace("[", "(")|replace("]", ")") if r.claims|length == 1 else r.summary }}</p>
+  <div>{{ bar(counts.v, "tall") }}<div class="row small soft">{% for v in ("TRUE", "PARTIALLY TRUE", "FALSE", "UNVERIFIABLE") if counts.v.get(v) %}<span class="row"><span class="swatch v-{{ META[v][0] }}"></span>{{ counts.v[v] }} {{ v|lower }}</span>{% endfor %}</div></div>
+</section>
+{% if r.stats.truncated %}<p class="notice">{{ icon("alert") }}<span>This document is very long, so only the first part was checked.</span></p>{% endif %}
+<div class="tabs" role="tablist" aria-label="Report sections">
+  {% for key, label in (("graph", "Evidence graph"), ("claims", "Claims"), ("sources", "Source comparison"), ("text", "Document" if r.kind == "pdf" else "Text and corrections")) %}
+  {% if not (key == "text" and r.imported) %}<button type="button" role="tab" data-tab="{{ key }}" aria-controls="panel-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {{ 'tabindex=-1' if not loop.first }}>{{ label }}</button>{% endif %}
+  {% endfor %}
+</div>
+<section id="panel-graph" role="tabpanel" class="explore">
+  <div class="panel canvas"><div class="picker" id="picker"></div><div id="stage"></div></div>
+  <aside class="panel inspector" id="inspector" aria-live="polite"></aside>
+</section>
+<section id="panel-claims" role="tabpanel" hidden><div id="claims"></div></section>
+<section id="panel-sources" role="tabpanel" class="panel" hidden><div id="sources"></div></section>
+<section id="panel-text" role="tabpanel" hidden><div id="text"><p class="muted">Loading pages</p></div></section>
+<script type="application/json" id="report-data">{{ data|tojson }}</script>
+<script type="application/json" id="report-markdown">{{ markdown|tojson }}</script>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/report.js') }}"></script>{% endblock %}
